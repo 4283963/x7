@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  art-vault:
+    build: ./art-vault
+    ports:
+      - "3001:3001"
+    volumes:
+      - vault-storage:/app/storage
+      - ./.encryption-key:/app/.encryption-key
+      - ./.jwt-secret:/app/.jwt-secret
+    environment:
+      - NODE_ENV=production
+      - PORT=3001
+    restart: unless-stopped
+
+  art-gallery:
+    build: ./art-gallery
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:3001
+    depends_on:
+      - art-vault
+    restart: unless-stopped
+
+volumes:
+  vault-storage:

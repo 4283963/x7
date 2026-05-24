@@ -1,0 +1,5 @@
+.DS_Store
+.encryption-key
+.jwt-secret
+node_modules/
+*.log

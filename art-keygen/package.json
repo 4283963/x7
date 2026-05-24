@@ -1,0 +1,15 @@
+{
+  "name": "art-keygen",
+  "version": "1.0.0",
+  "description": "CLI tool for generating temporary access tokens for private art gallery",
+  "main": "src/index.js",
+  "bin": {
+    "art-keygen": "./src/index.js"
+  },
+  "scripts": {
+    "start": "node src/index.js"
+  },
+  "dependencies": {
+    "jsonwebtoken": "^9.0.2"
+  }
+}
